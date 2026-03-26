@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Prison Break - UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Pure HTML/CSS Routing using Radio Buttons (managed by JS now) -->
+        <input type="radio" name="view" id="login-view" checked>
+        <input type="radio" name="view" id="register-view">
+        <input type="radio" name="view" id="checker-view">
+        <input type="radio" name="view" id="admin-view">
+
+        <!-- Top Navigation Tabs -->
+        <div class="tabs">
+            <label for="login-view" class="tab login-tab" onclick="clearMessages()">Login</label>
+            <label for="register-view" class="tab register-tab" onclick="clearMessages()">Register</label>
+        </div>
+
+        <!-- LOGIN CARD -->
+        <div class="card login-card">
+            <h2>Python Prison Break</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <!-- Actual submit button invokes JS validation -->
+                <button type="submit" class="btn">Secure Login</button>
+            </form>
+            <p id="login-msg" class="msg-text"></p>
+        </div>
+
+        <!-- REGISTER CARD -->
+        <div class="card register-card">
+            <h2>Create Account</h2>
+            <form id="register-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <p id="reg-msg" class="msg-text"></p>
+        </div>
+
+        <!-- PASSWORD CHECKER CARD -->
+        <div class="card checker-card">
+            <div class="header-with-back">
+                <label for="login-view" class="back-btn" onclick="logout()">← Log Out</label>
+                <h2>Password Checker</h2>
+            </div>
+            
+            <div class="checker-container">
+                <p class="subtitle">Welcome <strong id="current-username" style="color: #6a11cb;"></strong>!<br>Evaluate password strength.</p>
+                
+                <div class="input-group">
+                    <input type="password" id="check-pwd" placeholder="Type password here...">
+                </div>
+                
+                <button type="button" id="analyze-btn" class="btn secondary-btn">Analyze Strength</button>
+
+                <!-- Results Section -->
+                <div class="results" id="results-section" style="display: none;">
+                    <div class="strength-meter">
+                        <div class="meter-fill" id="meter-fill"></div>
+                    </div>
+                    
+                    <p class="score-text" id="score-text"></p>
+                    
+                    <div class="alert-box" id="alert-box"></div>
+                    
+                    <div class="suggestions" id="suggestions-box">
+                        <p class="suggestion-title">Suggested Strong Passwords (Click to copy):</p>
+                        <div id="password-suggestions"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD CARD -->
+        <div class="card admin-card">
+            <div class="header-with-back">
+                <label for="login-view" class="back-btn" onclick="logout()">← Log Out</label>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="admin-container">
+                <p class="subtitle">Manage Registered Users (<span id="user-count">0</span>/15)</p>
+                <div class="user-list-container">
+                    <ul class="user-list" id="user-list">
+                        <!-- Users injected via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

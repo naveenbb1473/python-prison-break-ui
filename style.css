@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #0d0f1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Background Animated Shapes */
+.background {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+}
+
+.shape:nth-child(1) {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    width: 500px;
+    height: 500px;
+    top: -150px;
+    left: -150px;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.shape:nth-child(2) {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    right: -100px;
+    animation: float 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(40px) scale(1.1); }
+}
+
+/* Container Settings */
+.container {
+    width: 420px;
+    position: relative;
+    perspective: 1000px;
+    min-height: 550px; /* Allocate enough height so the UI doesn't jump */
+}
+
+/* Hidden Radios for Routing */
+input[type="radio"] {
+    display: none;
+}
+
+/* Glassmorphism Card System */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.05);
+    position: absolute;
+    top: 60px; /* offset below tabs */
+    left: 0;
+    width: 100%;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(30px) scale(0.95);
+}
+
+.card h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff, #a2a2a2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+/* Tab Navigation System */
+.tabs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease, pointer-events 0.3s ease;
+    z-index: 10;
+}
+
+/* Hide Tabs completely when in inner views */
+#checker-view:checked ~ .tabs,
+#admin-view:checked ~ .tabs {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Shift active card to top when tabs are hidden */
+#checker-view:checked ~ .card.checker-card,
+#admin-view:checked ~ .card.admin-card {
+    top: 0; 
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.tab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Active Tab indicator based on radio selection */
+#login-view:checked ~ .tabs .login-tab,
+#register-view:checked ~ .tabs .register-tab {
+    background: linear-gradient(135deg, rgba(106, 17, 203, 0.8), rgba(37, 117, 252, 0.8));
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Show the active card based on radio selection */
+#login-view:checked ~ .card.login-card,
+#register-view:checked ~ .card.register-card,
+#checker-view:checked ~ .card.checker-card,
+#admin-view:checked ~ .card.admin-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 5;
+}
+
+/* User Management Admin UI */
+.admin-container {
+    margin-top: 10px;
+}
+.user-list-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.user-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+.user-list-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.user-list {
+    list-style: none;
+}
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.user-item:last-child {
+    border-bottom: none;
+}
+.user-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+.user-pwd {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: monospace;
+}
+.remove-btn {
+    background: rgba(255, 75, 43, 0.2);
+    border: 1px solid rgba(255, 75, 43, 0.5);
+    color: #ffb4a2;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.remove-btn:hover {
+    background: #ff4b2b;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 75, 43, 0.4);
+}
+.msg-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+.msg-error { color: #ffb4a2; }
+.msg-success { color: #a8ffcc; }
+
+/* Input Styles */
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.input-group input:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 15px rgba(106, 17, 203, 0.4);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Button & Button Label Styles */
+.btn.button-label,
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.2);
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 117, 252, 0.4);
+    background: linear-gradient(135deg, #7b21db, #3484fd);
+}
+
+.btn.secondary-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    box-shadow: 0 4px 15px rgba(255, 75, 43, 0.2);
+    margin-top: 0;
+}
+
+.btn.secondary-btn:hover {
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.4);
+    background: linear-gradient(135deg, #ff537b, #ff5d3f);
+}
+
+/* Password Checker Specific Elements */
+.header-with-back {
+    position: relative;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-with-back h2 {
+    margin-bottom: 5px;
+}
+
+.back-btn {
+    position: absolute;
+    left: -15px;
+    top: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.back-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+}
+
+/* Mockup UI for results */
+.results {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.strength-meter {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* Static color mockups based on 'weak' state */
+.weak-meter { width: 45%; background: linear-gradient(to right, #ff416c, #ff4b2b); }
+.strong-meter { width: 90%; background: linear-gradient(to right, #11998e, #38ef7d); }
+
+.score-text {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.alert-box {
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.weak-alert {
+    background: rgba(255, 75, 43, 0.15);
+    border: 1px solid rgba(255, 75, 43, 0.3);
+    color: #ffb4a2;
+}
+
+.green-alert {
+    background: rgba(56, 239, 125, 0.15);
+    border: 1px solid rgba(56, 239, 125, 0.3);
+    color: #a8ffcc;
+}
+
+.suggestions {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.suggestion-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.suggestion-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #79a1f5;
+    border: 1px dashed rgba(37, 117, 252, 0.4);
+    text-align: center;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.suggestion-box:hover {
+    background: rgba(37, 117, 252, 0.15);
+    border-color: rgba(37, 117, 252, 0.8);
+    color: #fff;
+}
+
+.suggestion-box:last-child {
+    margin-bottom: 0;
+}
